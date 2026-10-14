@@ -26,22 +26,16 @@
             Mettre sous confinement
           </button>
         </span>
-        {#if poste.downloadingModel || poste.installingDependency}
-          <p class="commande-attente">
-            Attendre la fin {poste.downloadingModel ? 'du prélèvement' : "de l'installation"}.
-          </p>
-        {:else}
         <p class="confinement-note">
           {#if conditions === 4}<Pictogramme genre="surete" taille={22} titre="Conditions remplies" />{/if}
           {pre.model_dolphin
             ? 'Démarre Open-WebUI derrière la vitre, réseau coupé.'
             : 'Le spécimen sera prélevé automatiquement au premier usage.'}
         </p>
-        {/if}
       {:else}
         <p class="confinement-bloque">
           <Pictogramme genre="danger" taille={30} />
-          Installer et démarrer Docker et Ollama (lignes 2 et 3 de la fiche) pour ouvrir le caisson.
+          Installer et démarrer Docker et Ollama pour ouvrir le caisson.
         </p>
       {/if}
     </div>

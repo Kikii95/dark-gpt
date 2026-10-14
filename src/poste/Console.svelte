@@ -31,7 +31,7 @@
       {/each}
     </ul>
     <a class="bouton inox-btn" href={poste.webuiUrl} target="_blank" rel="noopener noreferrer">
-      Ouvrir<span class="ouvrir-long">hors du poste</span> ↗
+      Ouvrir hors du poste ↗
     </a>
     <ArretUrgence onclick={() => poste.stopServices()} />
   </Plaque>

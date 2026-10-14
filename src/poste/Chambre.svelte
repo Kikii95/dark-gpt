@@ -41,9 +41,7 @@
     </div>
   {:else if !specimenPresent}
     <div class="prelevement">
-      <span class="prelevement-texte">
-        {poste.selectedModel} n'est pas en réserve{pre.ollama.running ? '.' : ' : démarrer le moteur pour prélever.'}
-      </span>
+      <span class="prelevement-texte">{poste.selectedModel} n'est pas en réserve.</span>
       <button
         class="bouton obligation"
         type="button"

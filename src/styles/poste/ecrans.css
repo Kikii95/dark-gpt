@@ -71,7 +71,7 @@
   gap: 8px;
 }
 .service-nom {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--inox-clair);
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
 }
@@ -158,18 +158,9 @@
 }
 
 @media (max-width: 640px) {
-  .console .plaque-mention {
-    display: none;
-  }
+  .console .plaque-mention,
   .service-nom {
-    font-size: 0.72rem;
-  }
-  .services {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .console .plaque {
-    padding: 10px 16px;
+    display: none;
   }
   .console .plaque-commandes {
     gap: 8px 12px;
