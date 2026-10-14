@@ -41,15 +41,16 @@
     </div>
   {:else if !specimenPresent}
     <div class="prelevement">
-      <span class="prelevement-texte">{poste.selectedModel} n'est pas en réserve.</span>
-      <button
-        class="bouton obligation"
-        type="button"
-        onclick={() => poste.downloadModel()}
-        disabled={!pre.ollama.running}
-      >
-        <Pictogramme genre="obligation" taille={22} /> Prélever
-      </button>
+      {#if pre.ollama.running}
+        <span class="prelevement-texte">{poste.selectedModel} n'est pas en réserve.</span>
+        <button class="bouton obligation" type="button" onclick={() => poste.downloadModel()}>
+          <Pictogramme genre="obligation" taille={22} /> Prélever
+        </button>
+      {:else}
+        <span class="prelevement-texte">
+          {poste.selectedModel} n'est pas en réserve : prélèvement possible une fois le moteur en marche.
+        </span>
+      {/if}
     </div>
   {/if}
 </div>

@@ -99,8 +99,8 @@
 }
 .gyrophare {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 30px;
+  right: 30px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -132,6 +132,8 @@
 
 /* Incident */
 .incident {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -190,4 +192,27 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 4px 24px 24px;
+}
+
+.gyrophare.rouge {
+  background: radial-gradient(
+    circle at 40% 35%,
+    #ffd0c8,
+    var(--arret) 55%,
+    #6e0f0a
+  );
+}
+.gyrophare.rouge::after {
+  background: conic-gradient(
+    from 0deg,
+    rgba(211, 35, 28, 0.5),
+    transparent 22%,
+    transparent 50%,
+    rgba(211, 35, 28, 0.5) 50%,
+    transparent 72%
+  );
+}
+.ruban-incident {
+  height: 12px;
+  border-radius: 0;
 }

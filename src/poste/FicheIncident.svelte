@@ -5,7 +5,9 @@
 </script>
 
 <div class="incident salle">
+  <span class="gyrophare rouge" aria-hidden="true"></span>
   <article class="fiche fiche-incident" role="alert">
+    <div class="ruban ruban-incident" aria-hidden="true"></div>
     <header class="incident-bandeau">
       <Pictogramme genre="arret" taille={40} />
       <h1 class="incident-titre">Fiche d'incident</h1>

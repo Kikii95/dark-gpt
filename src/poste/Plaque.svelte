@@ -36,7 +36,7 @@
     letter-spacing: 0.1em;
   }
   .plaque-mention {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: #2a3134;
   }

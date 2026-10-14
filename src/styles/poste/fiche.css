@@ -58,7 +58,7 @@
 .fiche-sous {
   margin: 6px 0 0;
   color: var(--encre-douce);
-  font-size: 0.95rem;
+  font-size: 1rem;
   max-width: 52ch;
 }
 
@@ -126,7 +126,7 @@
 }
 .ligne-objet {
   color: var(--encre-douce);
-  font-size: 0.95rem;
+  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 .ligne-etat {
@@ -147,7 +147,7 @@
 }
 .fiche-ref {
   font-family: var(--police-etiquette);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--encre-douce);
   letter-spacing: 0.06em;
 }
