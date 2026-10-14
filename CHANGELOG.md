@@ -2,6 +2,15 @@
 
 Toutes les modifications notables de ce projet sont documentées ici.
 
+## [Non publié] - Direction artistique
+
+### Changed
+
+- **Direction artistique « boîte à gants de laboratoire »** (`docs/direction-artistique.md`) : l'assistant de préparation devient la façade d'un poste de confinement (fiche de contrôle, chambre des spécimens, manomètre, pupitre à ports à gants), Open-WebUI s'affiche derrière un hublot, arrêt d'urgence, sas de chargement et fiche d'incident
+- Couleurs ISO 7010 (jaune danger, bleu obligation, vert sûreté, rouge arrêt) sur inox et résine ; plus de violet ni d'emoji
+- Polices embarquées (Barlow Condensed, Barlow, Overpass Mono via @fontsource) ; interface en français
+- `App.svelte` découpé en composants `src/poste/` (état et appels Tauri inchangés, déplacés dans `poste.svelte.ts`) ; choix du modèle par un portoir de flacons (radio) au lieu d'une liste déroulante
+
 ## [0.6.3] - 2026-02-05
 
 ### Added

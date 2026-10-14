@@ -8,6 +8,14 @@
 
 ## 📋 À Faire
 
+### Direction artistique : points faibles restants
+
+- [ ] Fenêtre étroite : les quatre voyants de services perdent leur nom
+- [ ] Bandeau « Installer et démarrer Docker et Ollama » : ne citer que ce qui manque réellement
+- [ ] Chargement (sas) et incident : beaucoup de vide autour d'un élément ; pas de progression pendant le contrôle
+- [ ] Messages d'erreur du moteur Rust en anglais, affichés tels quels sur la fiche d'incident
+- [ ] Open-WebUI garde son thème sombre générique derrière la vitre (hors du code du projet)
+
 ### Phase 4 : Analyse
 
 - [ ] Calcul métriques (taux refus par catégorie)

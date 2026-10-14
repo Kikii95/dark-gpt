@@ -1,5 +1,9 @@
 # Direction artistique
 
+Design System : https://claude.ai/artifact/9rRWsECtm4b7c4XpKNyPcr  
+Canevas des variantes : https://claude.ai/artifact/Ti1fhdGvi1y42jeP5exnPN  
+Planche d'évolution : https://claude.ai/artifact/U4aTmr272nXC6MCjpP7SvJ
+
 > Établie le 14/10/2026 à partir de l'objet réel : la **boîte à gants d'un laboratoire de confinement** (niveau P3) —
 > caisson en inox brossé, vitre épaisse à tranche verte, deux ports à gants en néoprène, manomètre de dépression,
 > voyants, bouton d'arrêt d'urgence, signalétique ISO 7010 (triangles jaunes, ronds bleus, carrés verts, ronds rouges),
@@ -116,7 +120,9 @@ Embarquées via `@fontsource` (l'app tourne hors ligne, réseau coupé) : aucun 
 | `Sas` | les deux portes du sas qui s'ouvrent (chargement) | deux panneaux en translateX, ruban sur les chants |
 | `FicheIncident` | fiche d'incident rouge (erreur) | fiche claire, bandeau rouge, rond rouge ISO, champs pré-imprimés |
 
-Code : `src/poste/` (composants Svelte) et `src/styles/poste/` (tokens + matières).
+Code : `src/poste/` (composants Svelte) et `src/styles/poste/` (tokens + matières). L'écran de contrôle suit la
+variante B du canevas, « Le caisson monumental » : la façade (`Controle`) porte la fiche, la chambre (`Chambre`) et
+le pupitre du bas (`Pupitre` : ports à gants, manomètre, poussoir dans son socle).
 
 ## 6. Effets et mouvement (au maximum, dans la matière du sujet)
 
