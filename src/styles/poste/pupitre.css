@@ -73,12 +73,20 @@
     0 1px 0 #4a5255;
 }
 
-/* Le grand bouton de mise sous confinement. */
+/* Le grand poussoir de mise sous confinement, dans son socle inox. */
 .bouton.majeur {
   font-size: 1.35rem;
-  min-height: 64px;
-  padding: 0.6em 1.6em;
-  width: 100%;
+  min-height: 68px;
+  padding: 0.5em 1.4em 0.5em 1em;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.25),
+    0 5px 0 #0e2f57,
+    0 8px 16px rgba(0, 0, 0, 0.5);
+}
+.bouton.majeur:active:not(:disabled) {
+  transform: translateY(4px);
 }
 
 /* Voyant encastré : bague inox, verre coloré, lueur plafonnée (alpha ≤ 0,7, rayon ≤ 10 px). */

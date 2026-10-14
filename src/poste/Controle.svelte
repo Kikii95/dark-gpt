@@ -1,8 +1,10 @@
 <script lang="ts">
-  // L'écran de contrôle : la fiche à gauche, le caisson à droite ; les portes du sas s'écartent à l'arrivée.
-  import Caisson from './Caisson.svelte';
+  // L'écran de contrôle : toute la façade de la boîte à gants. La fiche est collée sur l'inox, la vitre montre
+  // les spécimens, le pupitre du bas porte la commande ; les portes du sas s'écartent à l'arrivée.
+  import Chambre from './Chambre.svelte';
   import FicheControle from './FicheControle.svelte';
   import Plaque from './Plaque.svelte';
+  import Pupitre from './Pupitre.svelte';
   import type { Poste } from './poste.svelte';
   let { poste }: { poste: Poste } = $props();
   let specimenPresent = $derived(
@@ -16,10 +18,14 @@
       <span class="dymo">Protocole académique</span>
     </Plaque>
     {#if poste.prerequisites}
-      <div class="controle-grille">
-        <FicheControle {poste} {specimenPresent} />
-        <Caisson {poste} {specimenPresent} />
-      </div>
+      <section class="facade inox vis">
+        <div class="facade-haut">
+          <FicheControle {poste} {specimenPresent} />
+          <Chambre {poste} {specimenPresent} />
+        </div>
+        <div class="ruban" aria-hidden="true"></div>
+        <Pupitre {poste} {specimenPresent} />
+      </section>
     {/if}
   </div>
   <div class="ouverture" aria-hidden="true">

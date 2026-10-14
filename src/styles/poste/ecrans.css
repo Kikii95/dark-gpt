@@ -3,26 +3,16 @@
 /* Contrôle */
 .controle {
   position: relative;
-  padding: 28px max(16px, 3vw) 40px;
+  padding: 16px max(16px, 3vw) 20px;
   overflow-x: clip;
 }
 .controle-cadre {
   max-width: 1280px;
   margin: 0 auto;
+  min-height: calc(100vh - 36px);
   display: flex;
   flex-direction: column;
-  gap: 34px;
-}
-.controle-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-@media (max-width: 960px) {
-  .controle-grille {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  gap: 16px;
 }
 
 /* Portes du sas qui s'écartent à l'arrivée sur le contrôle. */

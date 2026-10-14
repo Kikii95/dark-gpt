@@ -4,5 +4,7 @@
 @import "./styles/poste/pupitre.css";
 @import "./styles/poste/fiche.css";
 @import "./styles/poste/caisson.css";
+@import "./styles/poste/flacons.css";
 @import "./styles/poste/ecrans.css";
+@import "./styles/poste/etats.css";
 @import "./styles/poste/mouvement.css";
