@@ -1,0 +1,195 @@
+/* Mise en page du contrôle et de la console (hublot). Sas et incident : etats.css. */
+
+/* Contrôle */
+.controle {
+  position: relative;
+  padding: 28px max(16px, 3vw) 40px;
+  overflow-x: clip;
+}
+.controle-cadre {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.controle-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .controle-grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Portes du sas qui s'écartent à l'arrivée sur le contrôle. */
+.ouverture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.ouverture-porte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  border-radius: 0;
+  animation: porte-gauche 900ms var(--courbe-sas) 120ms both;
+}
+.ouverture-porte.gauche {
+  left: 0;
+}
+.ouverture-porte.droite {
+  right: 0;
+  animation-name: porte-droite;
+}
+
+/* Console */
+.console {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+.console .plaque {
+  padding: 10px 22px;
+}
+.console .plaque-titre {
+  font-size: 1.6rem;
+}
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 7px 14px;
+  list-style: none;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2a3033, #1c2123);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.service {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.service-nom {
+  font-size: 0.85rem;
+  color: var(--inox-clair);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+}
+.hublot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 0;
+}
+.hublot-vitre {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #171717;
+  box-shadow:
+    0 0 0 4px var(--joint),
+    0 0 0 8px var(--vitre-tranche),
+    0 0 0 9px rgba(0, 0, 0, 0.5);
+}
+.hublot-vitre iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hublot-reflet,
+.hublot-flux {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hublot-reflet {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.06) 38%,
+    transparent 44%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.04) 75%,
+    transparent 80%
+  );
+  box-shadow: inset 0 0 30px rgba(127, 184, 166, 0.18);
+  animation: reflet-glisse 6s ease-in-out 0.4s both;
+}
+.hublot-flux {
+  bottom: auto;
+  height: 70px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(200, 240, 225, 0.07) 0 1px,
+    transparent 1px 38px
+  );
+  mask: linear-gradient(180deg, #000, transparent);
+  animation: flux 3s linear infinite;
+}
+.hublot-bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 6%;
+}
+.hublot-legende {
+  font-size: 0.85rem;
+  text-align: center;
+}
+.port {
+  width: 74px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: repeating-radial-gradient(
+    ellipse,
+    #1a1d1e 0 3px,
+    #2c3133 3px 5px
+  );
+  box-shadow:
+    0 0 0 4px #8d9597,
+    0 0 0 6px #4b5356,
+    inset 0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 640px) {
+  .console .plaque-mention,
+  .service-nom {
+    display: none;
+  }
+  .console .plaque-commandes {
+    gap: 8px 12px;
+  }
+  .services {
+    gap: 10px;
+  }
+  .console {
+    padding: 8px;
+    gap: 8px;
+  }
+  .hublot {
+    padding: 10px 10px 0;
+  }
+  .hublot-legende {
+    font-size: 0.7rem;
+  }
+  .port {
+    width: 48px;
+    height: 22px;
+  }
+}

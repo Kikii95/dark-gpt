@@ -1,0 +1,193 @@
+/* Les écrans d'état : le sas pendant un contrôle, la fiche d'incident. */
+
+/* Sas */
+.sas {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.sas-porte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border-radius: 0;
+}
+.sas-porte {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.25),
+      transparent 8%,
+      transparent 92%,
+      rgba(0, 0, 0, 0.25)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(180deg, #8d9597, #6b7376 55%, #545b5e);
+  box-shadow:
+    inset 0 0 0 18px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 20px rgba(255, 255, 255, 0.12);
+}
+.sas-pochoir {
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: clamp(4rem, 12vw, 11rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(20, 24, 26, 0.38);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-28vh);
+}
+.sas-porte.gauche {
+  left: 0;
+}
+.sas-porte.droite {
+  right: 0;
+}
+.sas-chant {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 16px,
+    var(--danger-encre) 16px 32px
+  );
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.gauche .sas-chant {
+  right: 0;
+}
+.droite .sas-chant {
+  left: 0;
+}
+.sas-centre {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.sas-hublot {
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1d2725 55%, #0d1211 70%);
+  box-shadow:
+    0 0 0 6px var(--joint),
+    0 0 0 12px var(--vitre-tranche),
+    0 0 0 26px #c3c8c9,
+    0 0 0 28px #5e6669,
+    0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.sas-message {
+  margin: 0;
+  font-size: 0.95rem;
+  padding: 0.4em 1em;
+}
+.gyrophare {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  z-index: 3;
+  background: radial-gradient(
+    circle at 40% 35%,
+    #fff4b0,
+    var(--danger) 55%,
+    #8a6f00
+  );
+  box-shadow: 0 0 0 4px #2a3033;
+}
+.gyrophare::after {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(242, 194, 0, 0.45),
+    transparent 22%,
+    transparent 50%,
+    rgba(242, 194, 0, 0.45) 50%,
+    transparent 72%
+  );
+  animation: gyrophare 1.6s linear infinite;
+  mask: radial-gradient(circle, transparent 18px, #000 19px, transparent 78px);
+}
+
+/* Incident */
+.incident {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.fiche-incident {
+  width: min(560px, 100%);
+  overflow: hidden;
+}
+.incident-bandeau {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: var(--arret);
+  color: #fff;
+}
+.incident-titre {
+  margin: 0;
+  flex: 1;
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.incident-ref {
+  font-family: var(--police-etiquette);
+  font-size: 0.8rem;
+}
+.incident-champs {
+  margin: 0;
+  padding: 20px 24px 6px;
+}
+.incident-champs dt {
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+.incident-champs dd {
+  margin: 2px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--fiche-ligne);
+}
+.incident-message {
+  font-family: var(--police-etiquette);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.incident-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 24px 24px;
+}

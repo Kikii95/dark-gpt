@@ -1,0 +1,199 @@
+/* Commandes du pupitre : boutons mécaniques, voyants encastrés, arrêt d'urgence, jauge-ruban. */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0.5em 1.1em;
+  border: 0;
+  border-radius: var(--rayon-bouton);
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    filter 120ms;
+  text-decoration: none;
+}
+.bouton:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.bouton:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.7) brightness(0.75);
+}
+
+/* Bleu obligation : l'action à faire. */
+.bouton.obligation {
+  color: #fff;
+  background: linear-gradient(
+    180deg,
+    var(--obligation-clair),
+    var(--obligation) 55%,
+    #174a87
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 3px 0 #0e2f57,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.bouton.obligation:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.bouton.obligation:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 0 #0e2f57,
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Bouton inox : commande secondaire. */
+.bouton.inox-btn {
+  color: var(--inox-encre);
+  background: linear-gradient(
+    180deg,
+    #eef0f0,
+    var(--inox) 60%,
+    var(--inox-moyen)
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #4a5255,
+    0 5px 10px rgba(0, 0, 0, 0.4);
+}
+.bouton.inox-btn:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 #4a5255;
+}
+
+/* Le grand bouton de mise sous confinement. */
+.bouton.majeur {
+  font-size: 1.35rem;
+  min-height: 64px;
+  padding: 0.6em 1.6em;
+  width: 100%;
+}
+
+/* Voyant encastré : bague inox, verre coloré, lueur plafonnée (alpha ≤ 0,7, rayon ≤ 10 px). */
+.voyant {
+  --c: #3a4144;
+  --lueur: transparent;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.85) 0 1.5px,
+    var(--c) 4px
+  );
+  box-shadow:
+    0 0 0 2px #8f979a,
+    0 0 0 3px #3a4144,
+    0 0 10px 1px var(--lueur);
+}
+.voyant.vert {
+  --c: #2fc06e;
+  --lueur: rgba(47, 192, 110, 0.6);
+}
+.voyant.jaune {
+  --c: #ffd21a;
+  --lueur: rgba(255, 210, 26, 0.6);
+}
+.voyant.rouge {
+  --c: #ff3b2f;
+  --lueur: rgba(255, 59, 47, 0.65);
+}
+
+/* Jauge-ruban : une avance sur ruban de balisage (jamais une barre arrondie unie). */
+.jauge {
+  position: relative;
+  height: 14px;
+  background: #11161a;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.jauge-avance {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 9px,
+    var(--danger-encre) 9px 18px
+  );
+  background-size: 25.46px 25.46px;
+  transition: width 300ms linear;
+  box-shadow: 2px 0 0 #fff8;
+}
+.jauge.indetermine .jauge-avance {
+  width: 100%;
+}
+.jauge-legende {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 6px;
+  font-family: var(--police-etiquette);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Arrêt d'urgence : champignon rouge sur socle jaune. */
+.arret-urgence {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0 0.4em 0 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--inox-encre);
+}
+.arret-socle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffd83a, var(--danger));
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.25),
+    0 2px 0 #8a6f00;
+}
+.arret-champignon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 30%,
+    #ff8a80 0 3px,
+    #e3271f 9px,
+    #9c120c 17px
+  );
+  box-shadow:
+    0 3px 0 #5c0a06,
+    0 4px 6px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms;
+}
+.arret-urgence:active .arret-champignon {
+  transform: scale(0.94) translateY(2px);
+  box-shadow: 0 1px 0 #5c0a06;
+}

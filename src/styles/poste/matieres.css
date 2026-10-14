@@ -1,0 +1,170 @@
+/* Matières de la salle de confinement : résine du mur, inox brossé, vis, fiche plastifiée, ruban, étiquette Dymo. */
+
+/* La salle : résine époxy, joints de carrelage à peine visibles, lumière froide qui tombe de la rampe. */
+.salle {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% -8%,
+      rgba(190, 235, 220, 0.13),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 79px,
+      rgba(255, 255, 255, 0.025) 79px 80px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 79px,
+      rgba(255, 255, 255, 0.025) 79px 80px
+    ),
+    linear-gradient(180deg, var(--salle-haut), var(--salle) 60%);
+}
+
+/* Inox brossé : fines rayures horizontales + reflet large. */
+.inox {
+  background:
+    linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.28) 46%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.035) 0 1px,
+      rgba(255, 255, 255, 0.04) 1px 2px,
+      transparent 2px 3px
+    ),
+    linear-gradient(
+      180deg,
+      var(--inox-clair),
+      var(--inox) 45%,
+      var(--inox-moyen)
+    );
+  color: var(--inox-encre);
+  border-radius: var(--rayon-caisson);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 0 #2b3234;
+  position: relative;
+}
+
+/* Inox sombre (intérieur du caisson, chants). */
+.inox-sombre {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(180deg, #3d4447, #2a3033);
+  color: var(--texte);
+}
+
+/* Quatre vis aux coins : un pseudo-élément chacune n'est pas possible, on les dessine en fond. */
+.vis {
+  --v: radial-gradient(
+    circle at 40% 35%,
+    #f4f6f6 0 1.5px,
+    #8d9597 2.5px,
+    #5c6466 calc(var(--vis) / 2),
+    transparent calc(var(--vis) / 2 + 0.5px)
+  );
+}
+.vis::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  background:
+    var(--v) left top / var(--vis) var(--vis) no-repeat,
+    var(--v) right top / var(--vis) var(--vis) no-repeat,
+    var(--v) left bottom / var(--vis) var(--vis) no-repeat,
+    var(--v) right bottom / var(--vis) var(--vis) no-repeat;
+}
+
+/* Texte gravé dans l'inox. */
+.grave {
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #2a3134;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* La fiche plastifiée : papier légèrement réglé, reflet de plastification. */
+.fiche {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0) 22%
+    ),
+    var(--fiche);
+  color: var(--encre);
+  border-radius: var(--rayon-fiche);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 1px 0 4px rgba(255, 255, 255, 0.08),
+    0 22px 44px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* Ruban de balisage jaune et noir. */
+.ruban {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 10px,
+    var(--danger-encre) 10px 20px
+  );
+  border-radius: 1px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Étiquette Dymo : ruban plastique noir, lettres en relief blanc. */
+.dymo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.18em 0.7em 0.12em;
+  font-family: var(--police-etiquette);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2f4f2;
+  background: linear-gradient(180deg, #2a2d2e, #121414);
+  border-radius: 2px;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.8),
+    0 -1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  transform: rotate(-0.6deg);
+}
+.dymo.vert {
+  background: linear-gradient(180deg, #13703f, #0b5530);
+}
+.dymo.jaune {
+  background: linear-gradient(180deg, #f7cf1a, #d9ad00);
+  color: var(--danger-encre);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.dymo.rouge {
+  background: linear-gradient(180deg, #d93a2f, #a51711);
+}
+.dymo.bleu {
+  background: linear-gradient(180deg, #2c6fc0, #18498a);
+}

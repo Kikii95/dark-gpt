@@ -1,0 +1,169 @@
+/* La fiche de contrôle sur sa planchette, et ses lignes cochées au feutre. */
+
+.planchette {
+  position: relative;
+  padding: 26px 14px 14px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(180deg, #4a5356, #353c3f);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 50px rgba(0, 0, 0, 0.55);
+}
+.pince {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 150px;
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 8px 8px 14px 14px;
+  background: linear-gradient(180deg, #eef0f0, #9aa2a4 70%, #6f777a);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 6px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+.pince::after {
+  content: "";
+  position: absolute;
+  inset: 9px 52px;
+  border-radius: 6px;
+  background: #3a4245;
+  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.6);
+}
+
+.fiche-controle {
+  padding: 30px 30px 20px;
+}
+.fiche-entete {
+  border-bottom: 3px solid var(--encre);
+  padding-bottom: 12px;
+}
+.fiche-titre {
+  margin: 0;
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.fiche-sous {
+  margin: 6px 0 0;
+  color: var(--encre-douce);
+  font-size: 0.95rem;
+  max-width: 52ch;
+}
+
+.fiche-lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ligne {
+  display: grid;
+  grid-template-columns: 26px 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--fiche-ligne);
+}
+.ligne-numero {
+  font-family: var(--police-etiquette);
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+.case {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--encre);
+  border-radius: 3px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.case svg {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+.coche,
+.croix {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+  animation: feutre 420ms var(--courbe-feutre) both;
+  animation-delay: calc(500ms + var(--rang, 0) * 120ms);
+}
+.coche {
+  stroke: var(--feutre);
+}
+.croix {
+  stroke: var(--arret);
+}
+.ligne-texte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ligne-intitule {
+  font-family: var(--police-plaque);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.ligne-objet {
+  color: var(--encre-douce);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.ligne-etat {
+  justify-self: end;
+}
+.ligne-suite {
+  grid-column: 3 / -1;
+  padding-top: 6px;
+}
+
+.fiche-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+}
+.fiche-ref {
+  font-family: var(--police-etiquette);
+  font-size: 0.78rem;
+  color: var(--encre-douce);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .fiche-controle {
+    padding: 26px 18px 16px;
+  }
+  .fiche-titre {
+    font-size: 1.55rem;
+  }
+  .ligne {
+    grid-template-columns: 18px 36px minmax(0, 1fr);
+  }
+  .ligne-etat {
+    grid-column: 3;
+    justify-self: start;
+  }
+}

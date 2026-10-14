@@ -1,0 +1,98 @@
+/* Jetons de la DA « boîte à gants » (docs/direction-artistique.md §3). Sombre unique : la salle est dans la pénombre. */
+:root {
+  /* salle */
+  --salle: #121917;
+  --salle-haut: #1b2522;
+  --salle-mur: #18211e;
+  --carrelage: #22302c;
+  --texte: #e3eae6;
+  --texte-doux: #a3b4ae;
+  --texte-faible: #7d8f89;
+  /* inox */
+  --inox-clair: #dde1e1;
+  --inox: #c3c8c9;
+  --inox-moyen: #9aa2a4;
+  --inox-sombre: #5e6669;
+  --inox-encre: #1a1f21;
+  /* vitre */
+  --vitre-tranche: #7fb8a6;
+  --vitre-reflet: rgba(255, 255, 255, 0.14);
+  --joint: #0b0e0d;
+  /* fiche */
+  --fiche: #ecede6;
+  --fiche-ligne: #c9cdc4;
+  --encre: #1b2226;
+  --encre-douce: #4d5a5f;
+  --feutre: #0f7a43;
+  /* ISO 7010 : jaune = danger, bleu = obligation, vert = condition sûre, rouge = arrêt */
+  --danger: #f2c200;
+  --danger-encre: #151515;
+  --obligation: #1f5fad;
+  --obligation-clair: #2c74cc;
+  --surete: #1e9e5a;
+  --surete-texte: #47c47f;
+  --arret: #d3231c;
+  --arret-texte: #ff6a5e;
+
+  /* typo */
+  --police-plaque: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --police-texte: "Barlow", "Segoe UI", sans-serif;
+  --police-etiquette: "Overpass Mono", ui-monospace, monospace;
+
+  /* formes */
+  --rayon-caisson: 6px;
+  --rayon-fiche: 10px;
+  --rayon-bouton: 4px;
+  --vis: 7px;
+
+  /* courbes */
+  --courbe-sas: cubic-bezier(0.7, 0, 0.2, 1);
+  --courbe-aiguille: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --courbe-feutre: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--salle);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--danger);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--salle-mur);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--inox-sombre);
+  border: 2px solid var(--salle-mur);
+  border-radius: 2px;
+}

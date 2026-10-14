@@ -50,3 +50,8 @@ tmp/
 src-tauri/target/
 dist/
 node_modules/
+
+# Direction artistique : sources Claude Design et planche (lourdes, hors dépôt)
+design/claude-design/
+design/planche/
+design/captures/

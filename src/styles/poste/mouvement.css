@@ -1,0 +1,118 @@
+/* Mouvement du poste (DA §6). Tout est coupé sous prefers-reduced-motion : états finaux directement. */
+
+@keyframes feutre {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes porte-gauche {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-101%);
+  }
+}
+@keyframes porte-droite {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes aiguille-monte {
+  from {
+    transform: rotate(-125deg);
+  }
+  to {
+    transform: rotate(var(--angle));
+  }
+}
+@keyframes aiguille-tremble {
+  from {
+    transform: rotate(calc(var(--angle) - 1.2deg));
+  }
+  to {
+    transform: rotate(calc(var(--angle) + 1.2deg));
+  }
+}
+@keyframes aiguille-balaye {
+  from {
+    transform: rotate(-110deg);
+  }
+  to {
+    transform: rotate(70deg);
+  }
+}
+@keyframes ruban-defile {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 25.46px 0;
+  }
+}
+@keyframes reflet-glisse {
+  from {
+    transform: translateX(-35%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes flux {
+  from {
+    background-position: 0 0;
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+@keyframes gyrophare {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes respire {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #8f979a,
+      0 0 0 3px #3a4144,
+      0 0 4px 0 var(--lueur);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #8f979a,
+      0 0 0 3px #3a4144,
+      0 0 10px 2px var(--lueur);
+  }
+}
+
+.defile {
+  animation: ruban-defile 1.2s linear infinite;
+}
+.voyant.respire {
+  animation: respire 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
