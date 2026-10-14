@@ -158,13 +158,15 @@
 }
 
 @media (max-width: 640px) {
-  .console .plaque-mention,
-  .arret-libelle,
-  .ouvrir-long {
+  .console .plaque-mention {
     display: none;
   }
   .service-nom {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
+  }
+  .services {
+    width: 100%;
+    justify-content: space-between;
   }
   .console .plaque {
     padding: 10px 16px;

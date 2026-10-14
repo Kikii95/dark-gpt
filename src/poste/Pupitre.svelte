@@ -41,7 +41,7 @@
       {:else}
         <p class="confinement-bloque">
           <Pictogramme genre="danger" taille={30} />
-          Fiche incomplète : Docker et Ollama doivent tourner pour ouvrir le caisson.
+          Installer et démarrer Docker et Ollama (lignes 2 et 3 de la fiche) pour ouvrir le caisson.
         </p>
       {/if}
     </div>

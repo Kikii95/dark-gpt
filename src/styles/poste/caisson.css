@@ -158,9 +158,13 @@
   align-items: center;
   gap: 12px;
   margin: 0;
+  padding: 12px 14px;
   font-weight: 600;
   font-size: 1.02rem;
-  color: var(--danger);
+  color: var(--danger-encre);
+  background: var(--danger);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--danger-encre);
 }
 .commande-attente {
   margin: 10px 0 0;
