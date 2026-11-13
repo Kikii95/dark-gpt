@@ -55,3 +55,6 @@ node_modules/
 design/claude-design/
 design/planche/
 design/captures/
+
+# Fiches pour Claude : privées (sauvegardées dans claude-config), jamais publiées
+.claude/
