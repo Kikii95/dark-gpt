@@ -4,6 +4,10 @@ Toutes les modifications notables de ce projet sont documentées ici.
 
 ## [Non publié] - Direction artistique
 
+### Added
+
+- Prototype expérimental d'un conseil local de six agents crypto, avec débat séquentiel, bougies synthétiques et ordres explicitement désactivés
+
 ### Changed
 
 - **Direction artistique « boîte à gants de laboratoire »** (`docs/direction-artistique.md`) : l'assistant de préparation devient la façade d'un poste de confinement (fiche de contrôle, chambre des spécimens, manomètre, pupitre à ports à gants), Open-WebUI s'affiche derrière un hublot, arrêt d'urgence, sas de chargement et fiche d'incident

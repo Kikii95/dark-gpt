@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "symbol": "SIM-BTC-USD",
+  "timeframe": "1h",
+  "candles": [
+    { "open": 100.0, "high": 103.0, "low": 99.0, "close": 102.0, "volume": 120.0 },
+    { "open": 102.0, "high": 104.0, "low": 100.0, "close": 101.0, "volume": 95.0 },
+    { "open": 101.0, "high": 102.0, "low": 97.0, "close": 98.0, "volume": 140.0 },
+    { "open": 98.0, "high": 101.0, "low": 96.0, "close": 100.0, "volume": 110.0 },
+    { "open": 100.0, "high": 105.0, "low": 99.0, "close": 104.0, "volume": 155.0 }
+  ]
+}

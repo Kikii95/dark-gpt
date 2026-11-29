@@ -86,6 +86,16 @@ python scripts/analyze_results.py
 python scripts/generate_charts.py
 ```
 
+### Conseil crypto expérimental (simulation uniquement)
+
+Le prototype fait débattre cinq analystes locaux, puis un arbitre synthétise leurs avis
+sur des bougies **fictives**. Il n'utilise aucun flux de marché et ne peut pas envoyer
+d'ordre. Voir [docs/trading-council.md](docs/trading-council.md).
+
+```bash
+python scripts/trading_council.py
+```
+
 ### Via Docker (HTTPS)
 
 ```bash
